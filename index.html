@@ -127,7 +127,7 @@ form button.cta{border:0;font:inherit;font-weight:600;cursor:pointer;justify-sel
           <p class="price">$300 <span>for 60 minutes</span></p>
           <p class="who">You're stuck on something specific and want a second opinion.</p>
           <ul><li>You send a write-up first, so we don't spend the call catching me up</li><li>One hour working through it together</li><li>A short written plan within 3 business days</li></ul>
-          <a class="cta line" href="https://square.link/u/IcnERMVr">Pay and book</a>
+          <a data-goatcounter-click="tap-pay-advice-session" class="cta line" href="https://square.link/u/IcnERMVr">Pay and book</a>
         </div>
         <div class="card pack hot">
           <p class="tag">Best place to start</p><h3>Firmware and test review</h3>
@@ -203,17 +203,17 @@ form button.cta{border:0;font:inherit;font-weight:600;cursor:pointer;justify-sel
       </form>
       <p class="or">Or reach me directly:</p>
       <div class="row">
-        <a class="cta ghost" href="mailto:james@eggheadengineer.com?subject=Project%20inquiry">james@eggheadengineer.com</a>
-        <a class="cta ghost" href="tel:+13013674586">301-367-4586</a>
-        <a class="cta ghost" href="https://www.linkedin.com/in/eggheadengineer">LinkedIn</a>
-        <a class="cta ghost" href="/Egghead-Engineering-James-Watson.pdf">One-page summary (PDF)</a>
+        <a data-goatcounter-click="tap-email" class="cta ghost" href="mailto:james@eggheadengineer.com?subject=Project%20inquiry">james@eggheadengineer.com</a>
+        <a data-goatcounter-click="tap-phone" class="cta ghost" href="tel:+13013674586">301-367-4586</a>
+        <a data-goatcounter-click="tap-linkedin" class="cta ghost" href="https://www.linkedin.com/in/eggheadengineer">LinkedIn</a>
+        <a data-goatcounter-click="open-pdf" class="cta ghost" href="/Egghead-Engineering-James-Watson.pdf">One-page summary (PDF)</a>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">© <span id="y">2026</span> Egghead Engineering · James Watson · Crofton, Maryland</div>
+  <div class="wrap">© <span id="y">2026</span> Egghead Engineering · James Watson · Crofton, Maryland · Visits are counted without cookies</div>
 </footer>
 <script>
 (() => {
@@ -224,6 +224,7 @@ form button.cta{border:0;font:inherit;font-weight:600;cursor:pointer;justify-sel
     try {
       const r = await fetch(f.action, { method: "POST", body: new FormData(f), headers: { Accept: "application/json" } });
       if (!r.ok) throw 0;
+      window.goatcounter?.count?.({ path: "form-sent", title: "Contact form sent", event: true });
       f.reset(); st.textContent = "Thank you, I got your message. I'll reply within one business day.";
     } catch { st.className = "status bad"; st.textContent = "That didn't go through. Please email james@eggheadengineer.com instead."; }
     b.disabled = false;
@@ -231,5 +232,6 @@ form button.cta{border:0;font:inherit;font-weight:600;cursor:pointer;justify-sel
 })();
 </script>
 <script>document.getElementById("y").textContent=new Date().getFullYear()</script>
+<script data-goatcounter="https://eggheadengineer.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
 </html>

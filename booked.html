@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank you · Egghead Engineering</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--ink:#14181f;--muted:#5a6472;--line:#e3e7ee;--bg:#ffffff;--soft:#f5f7fa;--accent:#0f6e5c;--accent-ink:#ffffff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--accent)}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand svg{width:28px;height:28px}
+nav a{color:var(--muted);text-decoration:none;margin-left:20px;font-size:15px}
+nav a:hover{color:var(--ink)}
+.hero{padding-top:72px;padding-bottom:56px}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.12;letter-spacing:-.02em;margin:0 0 18px;max-width:20ch}
+.hero p.lede{font-size:clamp(18px,2.3vw,21px);color:var(--muted);max-width:60ch;margin:0 0 28px}
+.cta{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:13px 22px;border-radius:10px;text-decoration:none;font-weight:600}
+.cta:hover{filter:brightness(1.08)}
+.cta.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent);margin-left:10px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;color:var(--muted);font-size:15px;padding:0;list-style:none}
+.facts li::before{content:"✓ ";color:var(--accent);font-weight:700}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section h2{font-size:28px;letter-spacing:-.015em;margin:0 0 8px}
+section p.sub{color:var(--muted);margin:0 0 28px;max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:14px;padding:22px;background:#fff}
+.card h3{margin:0 0 8px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:16px}
+.soft{background:var(--soft)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 20px 20px 62px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:20px;top:18px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
+.steps b{display:block;margin-bottom:4px}
+.steps span{color:var(--muted);font-size:16px}
+.tools .card a{font-weight:600;text-decoration:none}
+.tools .card code{font-size:14px;background:var(--soft);padding:2px 6px;border-radius:6px}
+.about p{max-width:70ch;margin:0 0 14px}
+.contact{text-align:left}
+.contact .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px}
+.packs{align-items:stretch}.pack{display:flex;flex-direction:column}.pack.hot{border:2px solid var(--accent)}
+.pack .tag{font-size:13px;font-weight:700;color:var(--accent);margin:0 0 4px}.pack h3{font-size:21px}
+.pack .price{font-size:32px;font-weight:750;color:var(--ink);letter-spacing:-.02em;line-height:1.2}.pack .price span{font-size:15px;font-weight:400;color:var(--muted);letter-spacing:0}
+.pack .who{margin:10px 0 0}.pack ul{margin:16px 0 20px;padding:0;list-style:none;font-size:16px;flex:1}.pack li{padding:6px 0 6px 24px;position:relative}
+.pack li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+.pack .cta{text-align:center}.cta.line{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.after{margin:24px 0 0;max-width:70ch}.after.muted{color:var(--muted);font-size:15px;margin-top:12px}
+@media (max-width:560px){nav a:not(.keep){display:none}.cta.ghost{margin:10px 0 0}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Egghead Engineering home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="17.5" rx="10.5" ry="13" fill="#0f6e5c"/><path d="M9 19h4l2-5 3 9 2-4h3" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Egghead Engineering
+    </a>
+    <nav><a href="/#services">Services</a><a href="/#packages">Packages</a><a href="/#how">How it works</a><a href="/#work">Work</a><a class="keep" href="/#contact">Contact</a></nav>
+  </div>
+</header>
+<main><div class="wrap hero">
+  <h1>Thank you. Here's what happens next.</h1>
+  <p class="lede">I'll email you within one business day to set a time for our call. Square emails your receipt separately.</p>
+  <h2>What I need from you</h2>
+  <p>Please email me as much of this as you can, at least 48 hours before we talk. The more detail you send, the more useful the hour is.</p>
+  <ol><li>What does the product do, and what exactly is the problem?</li><li>What should happen, and what happens instead?</li><li>When did it start, and how often does it happen? Can you make it happen on purpose?</li><li>What hardware, chip, operating system and tool versions are you using?</li><li>What have you already tried, and what were the results?</li><li>Logs, photos, schematics or code samples that show it</li><li>Your deadline and budget, and anything that can't change</li><li>The one question you most want answered</li></ol>
+  <p>Please leave out passwords, customer data, and anything classified, export-controlled or confidential.</p>
+  <a class="cta" href="mailto:james@eggheadengineer.com?subject=My%20advice%20session">Email me your write-up</a>
+  <p class="after muted">Times that suit you are helpful too. Questions? Call 301-367-4586.</p>
+</div></main>
+</body>
+</html>

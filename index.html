@@ -67,6 +67,13 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
 .pack .who{margin:10px 0 0}.pack ul{margin:16px 0 20px;padding:0;list-style:none;font-size:16px;flex:1}.pack li{padding:6px 0 6px 24px;position:relative}
 .pack li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
 .pack .cta{text-align:center}.cta.line{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+form{max-width:680px;display:grid;gap:16px}form .two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+form label{display:grid;gap:6px;font-size:15px;font-weight:600}
+form input,form select,form textarea{font:inherit;font-weight:400;padding:11px 12px;border:1px solid #b9c2cf;border-radius:10px;background:#fff;color:var(--ink);width:100%;min-height:46px}
+form :is(input,select,textarea):focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+form button.cta{border:0;font:inherit;font-weight:600;cursor:pointer;justify-self:start}form button:disabled{opacity:.6}
+.note{margin:0;font-size:14px;color:var(--muted)}.status{margin:0;font-weight:600}.status:empty{display:none}.status.bad{color:#b3261e}.or{margin:32px 0 0;color:var(--muted)}
+.contact .row .cta.ghost{margin-left:0}
 .after{margin:24px 0 0;max-width:70ch}.after.muted{color:var(--muted);font-size:15px;margin-top:12px}
 @media (max-width:560px){nav a:not(.keep){display:none}.cta.ghost{margin:10px 0 0}}
 </style>
@@ -86,7 +93,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
   <div class="wrap hero">
     <h1>Senior firmware and test help, without the full-time hire.</h1>
     <p class="lede">I'm James Watson. I've spent more than twenty years building and testing embedded products. I help product teams find the bug nobody can reproduce, get firmware ready to ship, and set up tests they can trust.</p>
-    <a class="cta" href="mailto:james@eggheadengineer.com?subject=Project%20inquiry">Set up a free 20-minute call</a>
+    <a class="cta" href="#contact" data-topic="Free 20-minute call">Set up a free 20-minute call</a>
     <a class="cta ghost" href="#packages">See packages and prices</a>
     <ul class="facts">
       <li>Remote, US-based (Crofton, MD)</li>
@@ -127,14 +134,14 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
           <p class="price">$2,400 <span>fixed price</span></p>
           <p class="who">Something keeps failing, or you're close to shipping and want to know what could go wrong.</p>
           <ul><li>Up to 12 hours with your code, tests and logs</li><li>A ranked list of what I found and how to fix it</li><li>A one-hour walkthrough with your team</li><li>Done within one week of getting access</li></ul>
-          <a class="cta" href="mailto:james@eggheadengineer.com?subject=Firmware%20and%20test%20review">Talk about a review</a>
+          <a class="cta" href="#contact" data-topic="Firmware and test review">Talk about a review</a>
         </div>
         <div class="card pack">
           <p class="tag">Ongoing help</p><h3>Monthly engineer</h3>
           <p class="price">$1,750 <span>a month for 10 hours</span></p>
           <p class="who">You need senior help every month but not another salary.</p>
           <ul><li>20 hours a month for $3,300</li><li>Design and code reviews, debugging, test rigs, hands-on firmware</li><li>A short written update every week</li><li>Unused hours carry over one month</li><li>Month to month, cancel with 30 days' notice</li></ul>
-          <a class="cta line" href="mailto:james@eggheadengineer.com?subject=Monthly%20engineer">Talk about monthly help</a>
+          <a class="cta line" href="#contact" data-topic="Monthly engineer">Talk about monthly help</a>
         </div>
       </div>
       <p class="after"><b>Bigger project?</b> I'll write up the scope and give you a fixed price, paid in stages. Reviews, monthly work and projects start with a free 20-minute call, so we both know it's a good fit before you pay anything.</p>
@@ -179,8 +186,24 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
     <div class="wrap">
       <h2>Let's talk</h2>
       <p class="sub">Tell me a little about the product and the problem. I'll reply within a business day.</p>
+      <form id="ask" action="https://formspree.io/f/xnpvrkqy" method="POST">
+        <div class="two">
+          <label>Your name<input name="name" autocomplete="name" required></label>
+          <label>Email<input type="email" name="email" autocomplete="email" required></label>
+        </div>
+        <div class="two">
+          <label>Company (optional)<input name="company" autocomplete="organization"></label>
+          <label>I'm interested in<select name="topic" id="topic"><option>Free 20-minute call</option><option>Firmware and test review</option><option>Monthly engineer</option><option>A bigger project</option><option>Something else</option></select></label>
+        </div>
+        <label>What are you building, and what's going wrong?<textarea name="message" rows="5" required></textarea></label>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+        <p class="note">Please leave out anything confidential or export-controlled.</p>
+        <button class="cta" type="submit">Send</button>
+        <p id="sent" class="status" role="status"></p>
+      </form>
+      <p class="or">Or reach me directly:</p>
       <div class="row">
-        <a class="cta" href="mailto:james@eggheadengineer.com?subject=Project%20inquiry">james@eggheadengineer.com</a>
+        <a class="cta ghost" href="mailto:james@eggheadengineer.com?subject=Project%20inquiry">james@eggheadengineer.com</a>
         <a class="cta ghost" href="tel:+13013674586">301-367-4586</a>
         <a class="cta ghost" href="https://www.linkedin.com/in/eggheadengineer">LinkedIn</a>
         <a class="cta ghost" href="/Egghead-Engineering-James-Watson.pdf">One-page summary (PDF)</a>
@@ -192,6 +215,21 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
 <footer>
   <div class="wrap">© <span id="y">2026</span> Egghead Engineering · James Watson · Crofton, Maryland</div>
 </footer>
+<script>
+(() => {
+  const f = document.getElementById("ask"), st = document.getElementById("sent"), b = f.querySelector("button");
+  for (const a of document.querySelectorAll("[data-topic]")) a.addEventListener("click", () => { document.getElementById("topic").value = a.dataset.topic; });
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault(); b.disabled = true; st.className = "status"; st.textContent = "Sending…";
+    try {
+      const r = await fetch(f.action, { method: "POST", body: new FormData(f), headers: { Accept: "application/json" } });
+      if (!r.ok) throw 0;
+      f.reset(); st.textContent = "Thank you, I got your message. I'll reply within one business day.";
+    } catch { st.className = "status bad"; st.textContent = "That didn't go through. Please email james@eggheadengineer.com instead."; }
+    b.disabled = false;
+  });
+})();
+</script>
 <script>document.getElementById("y").textContent=new Date().getFullYear()</script>
 </body>
 </html>

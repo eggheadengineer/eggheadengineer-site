@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A sensor built to take a beating · Egghead Engineer</title>
+<meta name="description" content="A rugged wireless sensor taken from processor choice through board, firmware and build steps to passing MIL-STD-810 testing.">
+<link rel="canonical" href="https://eggheadengineer.com/work/rugged-sensor.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A sensor built to take a beating">
+<meta property="og:description" content="A rugged wireless sensor taken from processor choice through board, firmware and build steps to passing MIL-STD-810 testing.">
+<meta property="og:url" content="https://eggheadengineer.com/work/rugged-sensor.html">
+<meta property="og:image" content="https://eggheadengineer.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--ink:#14181f;--muted:#5a6472;--line:#e3e7ee;--bg:#ffffff;--soft:#f5f7fa;--accent:#0f6e5c;--accent-ink:#ffffff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--accent)}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand img{display:block;width:184px;height:50px}
+nav a{color:var(--muted);text-decoration:none;margin-left:20px;font-size:15px}
+nav a:hover{color:var(--ink)}
+.hero{padding-top:72px;padding-bottom:56px}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.12;letter-spacing:-.02em;margin:0 0 18px;max-width:20ch}
+.hero p.lede{font-size:clamp(18px,2.3vw,21px);color:var(--muted);max-width:60ch;margin:0 0 28px}
+.cta{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:13px 22px;border-radius:10px;text-decoration:none;font-weight:600}
+.cta:hover{filter:brightness(1.08)}
+.cta.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent);margin-left:10px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;color:var(--muted);font-size:15px;padding:0;list-style:none}
+.facts li::before{content:"✓ ";color:var(--accent);font-weight:700}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section h2{font-size:28px;letter-spacing:-.015em;margin:0 0 8px}
+section p.sub{color:var(--muted);margin:0 0 28px;max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:14px;padding:22px;background:#fff}
+.card h3{margin:0 0 8px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:16px}
+.soft{background:var(--soft)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 20px 20px 62px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:20px;top:18px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
+.steps b{display:block;margin-bottom:4px}
+.steps span{color:var(--muted);font-size:16px}
+.tools .card a{font-weight:600;text-decoration:none}
+.tools .card code{font-size:14px;background:var(--soft);padding:2px 6px;border-radius:6px}
+.about p{max-width:70ch;margin:0 0 14px}
+.contact{text-align:left}
+.contact .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px}
+.packs{align-items:stretch}.pack{display:flex;flex-direction:column}.pack.hot{border:2px solid var(--accent)}
+.pack .tag{font-size:13px;font-weight:700;color:var(--accent);margin:0 0 4px}.pack h3{font-size:21px}
+.pack .price{font-size:32px;font-weight:750;color:var(--ink);letter-spacing:-.02em;line-height:1.2}.pack .price span{font-size:15px;font-weight:400;color:var(--muted);letter-spacing:0}
+.pack .who{margin:10px 0 0}.pack ul{margin:16px 0 20px;padding:0;list-style:none;font-size:16px;flex:1}.pack li{padding:6px 0 6px 24px;position:relative}
+.pack li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+.pack .cta{text-align:center}.cta.line{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+form{max-width:680px;display:grid;gap:16px}form .two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+form label{display:grid;gap:6px;font-size:15px;font-weight:600}
+form input,form select,form textarea{font:inherit;font-weight:400;padding:11px 12px;border:1px solid #b9c2cf;border-radius:10px;background:#fff;color:var(--ink);width:100%;min-height:46px}
+form :is(input,select,textarea):focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+form button.cta{border:0;font:inherit;font-weight:600;cursor:pointer;justify-self:start}form button:disabled{opacity:.6}
+.note{margin:0;font-size:14px;color:var(--muted)}.status{margin:0;font-weight:600}.status:empty{display:none}.status.bad{color:#b3261e}.or{margin:32px 0 0;color:var(--muted)}
+.contact .row .cta.ghost{margin-left:0}
+.after{margin:24px 0 0;max-width:70ch}.after.muted{color:var(--muted);font-size:15px;margin-top:12px}
+@media (max-width:560px){nav a:not(.keep){display:none}.cta.ghost{margin:10px 0 0}}
+.card p.see{margin-top:12px;font-size:15px}.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:18px 0}.tags li{font-size:14px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 12px;color:var(--muted)}.fit{border-left:3px solid var(--accent);padding:2px 0 2px 16px;margin-top:20px}.two-up{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}.story .k{font-size:13px;font-weight:700;color:var(--accent);margin:0 0 4px}.story .r{margin-top:12px;color:var(--ink);font-weight:600}
+
+.crumb{display:inline-block;margin-bottom:18px;font-size:15px;text-decoration:none}
+.proj .hero{padding-top:44px;padding-bottom:34px}.proj .hero .k{font-size:14px;font-weight:700;color:var(--accent);margin:0 0 8px}.proj .hero h1{max-width:22ch}.proj .hero p.lede{margin-bottom:0}
+.glance{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:30px 0 0;padding:0;list-style:none}
+.glance li{border-top:3px solid var(--accent);padding-top:10px;font-size:16px}.glance b{display:block;font-size:14px;color:var(--muted);font-weight:600}
+.proj section{padding:44px 0}.proj section h2{margin-bottom:12px}.prose p{max-width:68ch;margin:0 0 14px}.prose ul,.prose ol{max-width:68ch;padding-left:22px;margin:0 0 14px}.prose li{margin:8px 0}
+figure{margin:20px 0;max-width:680px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:20px}
+figure svg,figure canvas{display:block;width:100%;height:auto}figcaption{font-size:14px;color:var(--muted);margin-top:14px}
+figure h3{margin:0 0 12px;font-size:18px}.ctl{display:grid;gap:12px;margin-top:16px}.ctl label{display:grid;gap:4px;font-size:15px;font-weight:600}.ctl label span{font-weight:400;color:var(--muted)}
+.ctl input{width:100%;height:28px;accent-color:var(--accent);padding:0;min-height:0;border:0}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.pre button{font:inherit;font-size:15px;border:1.5px solid var(--accent);background:#fff;color:var(--accent);border-radius:99px;padding:8px 14px;min-height:42px;cursor:pointer}.pre button[aria-pressed=true]{background:var(--accent);color:#fff}
+.out{margin:14px 0 0;font-size:17px;font-weight:600;min-height:3.2em}.bad{color:#b3261e}.ok{color:var(--accent)}
+pre.term{background:#14181f;color:#e6ebf2;border-radius:12px;padding:16px 18px;overflow-x:auto;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:0 0 14px;max-width:760px;white-space:pre-wrap;overflow-wrap:anywhere}pre.term i{font-style:normal;color:#ffb4a9}pre.term b{color:#8fe0c9;font-weight:400}
+.tw{overflow-x:auto}.tw table{border-collapse:collapse;width:100%;font-size:16px}.tw th,.tw td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}.tw th{font-size:14px;color:var(--muted)}
+.proj .tags{padding:0;max-width:none}.proj .tags li{margin:0}.proj .next{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between;padding:26px 22px;font-weight:600}
+</style>
+</head>
+<body class="proj">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Egghead Engineer home"><img src="/logo.svg" alt="Egghead Engineer" width="184" height="50"></a>
+    <nav><a href="/#services">Services</a><a href="/#packages">Packages</a><a href="/#how">How it works</a><a href="/work.html">Work</a><a class="keep" href="/#contact">Contact</a></nav>
+  </div>
+</header>
+<main>
+  <div class="wrap hero"><a class="crumb" href="/work.html">← All past work</a><p class="k">Ready for the real world</p><h1>A sensor built to take a beating</h1><p class="lede">A young company needed a small wireless sensor that could survive rough use. I took it from choosing the processor to the steps for building it.</p>
+    <ul class="glance"><li><b>The problem</b>A wireless sensor that keeps working when it gets knocked around</li><li><b>My part</b>Processor, board, firmware, wireless tuning and build steps</li><li><b>The result</b>Passed MIL-STD-810 testing</li></ul></div>
+  <section class="soft"><div class="wrap prose"><h2>The problem</h2>
+<p>A young company needed a small wireless sensor for rough use, and it had to prove itself in military-standard testing. A good demo on a desk was not going to be enough.</p>
+  </div></section>
+  <section><div class="wrap prose"><h2>Why it was hard</h2>
+<p>MIL-STD-810 is a family of tests for things like shock, vibration, heat, cold and moisture. A design can be right on paper and still fail because a heavy part was held on by its solder joints alone, or because one unit was put together differently from the next.</p>
+<figure><h3>Try it: what a hard hit does to one part</h3><svg id="hit" viewBox="0 0 420 210" role="img" aria-label="A part on a circuit board with the force of a shock"></svg>
+<div class="ctl"><label>Weight of the part <span id="w1"></span><input type="range" id="wt" min="0.5" max="20" step="0.5" value="5"></label><label>Strength of the hit <span id="w2"></span><input type="range" id="gs" min="10" max="1000" step="10" value="500"></label></div>
+<p class="out" id="ho" aria-live="polite"></p>
+<figcaption>Weight times the strength of the hit. A "g" is one times normal gravity. These are example numbers, not the levels this product was tested to.</figcaption></figure>
+  </div></section>
+  <section class="soft"><div class="wrap prose"><h2>What I did</h2>
+<ul><li><b>Processor:</b> chose a dual-core ARM microcontroller and set the system architecture around it.</li><li><b>Board:</b> designed and reviewed the schematic and the layout.</li><li><b>Firmware:</b> wrote it, and brought the hardware and the software together.</li><li><b>Wireless:</b> tuned the radio section to improve its performance.</li><li><b>Build steps:</b> wrote the assembly and build procedures, so the units going to test were all built the same way.</li></ul>
+<figure><h3>What goes into a sensor like this</h3><svg viewBox="0 0 420 250" role="img" aria-label="Typical parts of a rugged wireless sensor"><g stroke="#0f6e5c" stroke-width="2.5" fill="none"><path d="M125,125 H150 M270,125 H295 M210,70 V85 M210,165 V185"/></g><rect x="5" y="90" width="120" height="70" rx="9" fill="#fff" stroke="#0f6e5c" stroke-width="2"/><text x="65.0" y="122.0" text-anchor="middle" font-size="15" font-weight="700" fill="#14181f">Sensors</text><text x="65.0" y="140.0" text-anchor="middle" font-size="13" fill="#14181f">what happened</text><rect x="150" y="85" width="120" height="80" rx="9" fill="#0f6e5c" stroke="#0f6e5c" stroke-width="2"/><text x="210.0" y="122.0" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Processor</text><text x="210.0" y="140.0" text-anchor="middle" font-size="13" fill="#fff">two ARM cores</text><rect x="295" y="90" width="120" height="70" rx="9" fill="#fff" stroke="#0f6e5c" stroke-width="2"/><text x="355.0" y="122.0" text-anchor="middle" font-size="15" font-weight="700" fill="#14181f">Wireless</text><text x="355.0" y="140.0" text-anchor="middle" font-size="13" fill="#14181f">tell someone</text><rect x="150" y="10" width="120" height="60" rx="9" fill="#fff" stroke="#0f6e5c" stroke-width="2"/><text x="210.0" y="37.0" text-anchor="middle" font-size="15" font-weight="700" fill="#14181f">Storage</text><text x="210.0" y="55.0" text-anchor="middle" font-size="13" fill="#14181f">if out of range</text><rect x="150" y="185" width="120" height="60" rx="9" fill="#fff" stroke="#0f6e5c" stroke-width="2"/><text x="210.0" y="212.0" text-anchor="middle" font-size="15" font-weight="700" fill="#14181f">Power</text><text x="210.0" y="230.0" text-anchor="middle" font-size="13" fill="#14181f">make it last</text></svg><figcaption>A typical layout for a rugged wireless sensor. It is a general picture, not the actual design.</figcaption></figure>
+  </div></section>
+  <section><div class="wrap prose"><h2>How it turned out</h2>
+<p>It passed its MIL-STD-810 testing.</p><ul class="tags"><li>Dual-core ARM</li><li>Board design</li><li>Firmware</li><li>Wireless tuning</li><li>Build procedures</li><li>MIL-STD-810</li></ul>
+  </div></section>
+  <section class="soft"><div class="wrap prose"><h2>Before you send yours to test</h2>
+<ul><li><b>Heavy parts:</b> is anything tall or heavy held on only by solder?</li><li><b>Connectors and batteries:</b> can they lose contact for a moment when the unit is hit?</li><li><b>After a reset:</b> does the firmware recover by itself and keep the data it had?</li><li><b>Build steps:</b> could someone who has never met you build one that matches?</li><li><b>A rehearsal:</b> have you shaken, dropped, heated and chilled one yourself first?</li></ul><p>Finding a problem on your own bench costs a lot less than finding it at the test lab.</p>
+  </div></section>
+  <section><div class="wrap prose"><h2>Sound familiar?</h2><p>Your prototype works on the desk. Now it has to survive customers, weather and a production line.</p><p style="margin-top:20px"><a class="cta" href="/?topic=Firmware%20and%20test%20review#contact">Get a review before you test, $2,400 fixed</a></p></div></section>
+  <div class="wrap next"><a href="/work.html">← All past work</a><a href="/work/test-tools.html">Next: Tests that prove it →</a></div>
+</main>
+<footer>
+  <div class="wrap">© <span id="y">2027</span> Egghead Engineer · James Watson · Crofton, Maryland · Visits are counted without cookies</div>
+</footer>
+<script>
+const $=i=>document.getElementById(i);
+function draw(){const m=+$("wt").value,g=+$("gs").value,lb=m*g/453.592;$("w1").textContent=m+" grams"+(m==5?", about the weight of a nickel":"");$("w2").textContent=g+" g";
+ const s=30+m*2.6,L=14+Math.min(50,Math.sqrt(lb)*12),y=150-s*.8,bd=Math.min(16,Math.sqrt(lb)*2.6),x=150;
+ $("hit").innerHTML=`<path d="M30,150 Q210,${150+bd*2} 390,150 V162 Q210,${162+bd*2} 30,162Z" fill="#0f6e5c"/><rect x="18" y="138" width="16" height="50" fill="#5a6472"/><rect x="386" y="138" width="16" height="50" fill="#5a6472"/><g transform="translate(0,${bd*.85})"><rect x="${x-s*.7}" y="${y}" width="${s*1.4}" height="${s*.8-5}" rx="4" fill="#14181f"/><rect x="${x-s*.6}" y="145" width="10" height="6" fill="#c9a227"/><rect x="${x+s*.6-10}" y="145" width="10" height="6" fill="#c9a227"/></g><path d="M150,10 V${10+L} M140,${L} L150,${11+L} L160,${L}" stroke="#b3261e" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="176" y="30" font-size="19" font-weight="700" fill="#b3261e">${lb<10?lb.toFixed(1):Math.round(lb)} lb</text><text x="18" y="206" font-size="13" fill="#5a6472">The board flexes, and the solder joints (gold) take the load.</text>`;
+ $("ho").textContent=`For a moment, a ${m}-gram part pulls on its solder joints like a ${lb<10?lb.toFixed(1):Math.round(lb)}-pound weight.`}
+$("wt").oninput=$("gs").oninput=draw;draw();
+</script>
+<script data-goatcounter="https://eggheadengineer.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+</body>
+</html>

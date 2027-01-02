@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapping the ground from the air · Egghead Engineer</title>
+<meta name="description" content="Firmware that tied GPS, motion sensing and camera timing together for a real-time aerial mapping product, with a demo of why timing matters.">
+<link rel="canonical" href="https://eggheadengineer.com/work/aerial-mapping.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Mapping the ground from the air">
+<meta property="og:description" content="Firmware that tied GPS, motion sensing and camera timing together for a real-time aerial mapping product, with a demo of why timing matters.">
+<meta property="og:url" content="https://eggheadengineer.com/work/aerial-mapping.html">
+<meta property="og:image" content="https://eggheadengineer.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--ink:#14181f;--muted:#5a6472;--line:#e3e7ee;--bg:#ffffff;--soft:#f5f7fa;--accent:#0f6e5c;--accent-ink:#ffffff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--accent)}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand img{display:block;width:184px;height:50px}
+nav a{color:var(--muted);text-decoration:none;margin-left:20px;font-size:15px}
+nav a:hover{color:var(--ink)}
+.hero{padding-top:72px;padding-bottom:56px}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.12;letter-spacing:-.02em;margin:0 0 18px;max-width:20ch}
+.hero p.lede{font-size:clamp(18px,2.3vw,21px);color:var(--muted);max-width:60ch;margin:0 0 28px}
+.cta{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:13px 22px;border-radius:10px;text-decoration:none;font-weight:600}
+.cta:hover{filter:brightness(1.08)}
+.cta.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent);margin-left:10px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;color:var(--muted);font-size:15px;padding:0;list-style:none}
+.facts li::before{content:"✓ ";color:var(--accent);font-weight:700}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section h2{font-size:28px;letter-spacing:-.015em;margin:0 0 8px}
+section p.sub{color:var(--muted);margin:0 0 28px;max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:14px;padding:22px;background:#fff}
+.card h3{margin:0 0 8px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:16px}
+.soft{background:var(--soft)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 20px 20px 62px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:20px;top:18px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
+.steps b{display:block;margin-bottom:4px}
+.steps span{color:var(--muted);font-size:16px}
+.tools .card a{font-weight:600;text-decoration:none}
+.tools .card code{font-size:14px;background:var(--soft);padding:2px 6px;border-radius:6px}
+.about p{max-width:70ch;margin:0 0 14px}
+.contact{text-align:left}
+.contact .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px}
+.packs{align-items:stretch}.pack{display:flex;flex-direction:column}.pack.hot{border:2px solid var(--accent)}
+.pack .tag{font-size:13px;font-weight:700;color:var(--accent);margin:0 0 4px}.pack h3{font-size:21px}
+.pack .price{font-size:32px;font-weight:750;color:var(--ink);letter-spacing:-.02em;line-height:1.2}.pack .price span{font-size:15px;font-weight:400;color:var(--muted);letter-spacing:0}
+.pack .who{margin:10px 0 0}.pack ul{margin:16px 0 20px;padding:0;list-style:none;font-size:16px;flex:1}.pack li{padding:6px 0 6px 24px;position:relative}
+.pack li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+.pack .cta{text-align:center}.cta.line{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+form{max-width:680px;display:grid;gap:16px}form .two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+form label{display:grid;gap:6px;font-size:15px;font-weight:600}
+form input,form select,form textarea{font:inherit;font-weight:400;padding:11px 12px;border:1px solid #b9c2cf;border-radius:10px;background:#fff;color:var(--ink);width:100%;min-height:46px}
+form :is(input,select,textarea):focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+form button.cta{border:0;font:inherit;font-weight:600;cursor:pointer;justify-self:start}form button:disabled{opacity:.6}
+.note{margin:0;font-size:14px;color:var(--muted)}.status{margin:0;font-weight:600}.status:empty{display:none}.status.bad{color:#b3261e}.or{margin:32px 0 0;color:var(--muted)}
+.contact .row .cta.ghost{margin-left:0}
+.after{margin:24px 0 0;max-width:70ch}.after.muted{color:var(--muted);font-size:15px;margin-top:12px}
+@media (max-width:560px){nav a:not(.keep){display:none}.cta.ghost{margin:10px 0 0}}
+.card p.see{margin-top:12px;font-size:15px}.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:18px 0}.tags li{font-size:14px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 12px;color:var(--muted)}.fit{border-left:3px solid var(--accent);padding:2px 0 2px 16px;margin-top:20px}.two-up{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}.story .k{font-size:13px;font-weight:700;color:var(--accent);margin:0 0 4px}.story .r{margin-top:12px;color:var(--ink);font-weight:600}
+
+.crumb{display:inline-block;margin-bottom:18px;font-size:15px;text-decoration:none}
+.proj .hero{padding-top:44px;padding-bottom:34px}.proj .hero .k{font-size:14px;font-weight:700;color:var(--accent);margin:0 0 8px}.proj .hero h1{max-width:22ch}.proj .hero p.lede{margin-bottom:0}
+.glance{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:30px 0 0;padding:0;list-style:none}
+.glance li{border-top:3px solid var(--accent);padding-top:10px;font-size:16px}.glance b{display:block;font-size:14px;color:var(--muted);font-weight:600}
+.proj section{padding:44px 0}.proj section h2{margin-bottom:12px}.prose p{max-width:68ch;margin:0 0 14px}.prose ul,.prose ol{max-width:68ch;padding-left:22px;margin:0 0 14px}.prose li{margin:8px 0}
+figure{margin:20px 0;max-width:680px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:20px}
+figure svg,figure canvas{display:block;width:100%;height:auto}figcaption{font-size:14px;color:var(--muted);margin-top:14px}
+figure h3{margin:0 0 12px;font-size:18px}.ctl{display:grid;gap:12px;margin-top:16px}.ctl label{display:grid;gap:4px;font-size:15px;font-weight:600}.ctl label span{font-weight:400;color:var(--muted)}
+.ctl input{width:100%;height:28px;accent-color:var(--accent);padding:0;min-height:0;border:0}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.pre button{font:inherit;font-size:15px;border:1.5px solid var(--accent);background:#fff;color:var(--accent);border-radius:99px;padding:8px 14px;min-height:42px;cursor:pointer}.pre button[aria-pressed=true]{background:var(--accent);color:#fff}
+.out{margin:14px 0 0;font-size:17px;font-weight:600;min-height:3.2em}.bad{color:#b3261e}.ok{color:var(--accent)}
+pre.term{background:#14181f;color:#e6ebf2;border-radius:12px;padding:16px 18px;overflow-x:auto;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:0 0 14px;max-width:760px;white-space:pre-wrap;overflow-wrap:anywhere}pre.term i{font-style:normal;color:#ffb4a9}pre.term b{color:#8fe0c9;font-weight:400}
+.tw{overflow-x:auto}.tw table{border-collapse:collapse;width:100%;font-size:16px}.tw th,.tw td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}.tw th{font-size:14px;color:var(--muted)}
+.proj .tags{padding:0;max-width:none}.proj .tags li{margin:0}.proj .next{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between;padding:26px 22px;font-weight:600}
+</style>
+</head>
+<body class="proj">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Egghead Engineer home"><img src="/logo.svg" alt="Egghead Engineer" width="184" height="50"></a>
+    <nav><a href="/#services">Services</a><a href="/#packages">Packages</a><a href="/#how">How it works</a><a href="/work.html">Work</a><a class="keep" href="/#contact">Contact</a></nav>
+  </div>
+</header>
+<main>
+  <div class="wrap hero"><a class="crumb" href="/work.html">← All past work</a><p class="k">Firmware and timing</p><h1>Mapping the ground from the air</h1><p class="lede">An aerial mapping camera has to know where it was, and how it was tilted, for every photo. I led the Linux firmware that tied it all together.</p>
+    <ul class="glance"><li><b>The problem</b>Match every photo to an exact place and moment</li><li><b>My part</b>Led the embedded Linux firmware and automated the testing</li><li><b>The result</b>Firmware for a real-time aerial mapping product</li></ul></div>
+  <section class="soft"><div class="wrap prose"><h2>The problem</h2>
+<p>An airborne camera system makes wide-area, high-resolution maps in real time. Each photo only becomes part of a map if you know where the camera was, and which way it was pointing, at the instant the picture was taken.</p>
+  </div></section>
+  <section><div class="wrap prose"><h2>Why it was hard</h2>
+<p>The aircraft never stops moving. The camera, the GPS and the motion sensor each run on their own clock and report at their own pace. A reading that is a hundredth of a second old describes a place the aircraft has already left.</p>
+<p>Tilt is even less forgiving. From 3,000 feet up, being wrong by one degree moves the photo about 52 feet on the ground.</p>
+<figure><h3>Try it: where does the photo land?</h3><svg id="map" viewBox="0 0 420 230" role="img" aria-label="A photo placed on the map, shifted by timing and tilt error"></svg>
+<div class="ctl"><label>Aircraft speed <span id="v1"></span><input type="range" id="sp" min="60" max="200" step="5" value="100"></label><label>Timing error <span id="v2"></span><input type="range" id="tm" min="0" max="200" step="5" value="100"></label><label>Tilt error <span id="v3"></span><input type="range" id="ti" min="0" max="2" step="0.05" value="0"></label></div>
+<p class="out" id="mo" aria-live="polite"></p>
+<figcaption>Seen from above, flying at 3,000 feet with the camera pointed straight down. The house is 40 feet wide. The numbers are plain geometry for illustration, not the accuracy of the actual product.</figcaption></figure>
+  </div></section>
+  <section class="soft"><div class="wrap prose"><h2>What I did</h2>
+<ul><li>Led the embedded Linux firmware that controlled the GPS and the motion sensor.</li><li>Timed each camera event precisely, so every photo could be matched to a position and an angle.</li><li>Wrote Python, Tcl and AutoIT scripts that tested the product line automatically.</li><li>Mentored senior design and layout engineers through design reviews.</li></ul>
+  </div></section>
+  <section><div class="wrap prose"><h2>How it turned out</h2>
+<p>The firmware went into a real-time aerial mapping product, with automated tests behind it.</p><ul class="tags"><li>Embedded Linux</li><li>GPS and motion sensing</li><li>Precise timing</li><li>Python test automation</li><li>Design reviews</li></ul>
+  </div></section>
+  <section class="soft"><div class="wrap prose"><h2>Where else this comes up</h2>
+<p>The same problem shows up any time a moving machine takes measurements:</p><ul><li>An inspection robot that has to place every sensor reading on a map of the tank or the pipe.</li><li>A vehicle that combines camera, radar and wheel data.</li><li>A machine on a production line that has to line up a picture with a part moving past it.</li></ul><p>My first question is always the same: when this reading was taken, which clock said so? If the answer is "whenever the software got around to it," that is where I start.</p>
+  </div></section>
+  <section><div class="wrap prose"><h2>Sound familiar?</h2><p>You need sensor readings, position and time to line up, and they almost do. I can review the design and the code, then keep helping each month.</p><p style="margin-top:20px"><a class="cta" href="/?topic=Monthly%20engineer#contact">Ask about monthly help, from $1,750</a></p></div></section>
+  <div class="wrap next"><a href="/work.html">← All past work</a><a href="/work/test-tools.html">Next: Tests that prove it →</a></div>
+</main>
+<footer>
+  <div class="wrap">© <span id="y">2027</span> Egghead Engineer · James Watson · Crofton, Maryland · Visits are counted without cookies</div>
+</footer>
+<script>
+const $=i=>document.getElementById(i);
+function draw(){const mph=+$("sp").value,ms=+$("tm").value,deg=+$("ti").value,a=mph*1.46667*ms/1000,b=3000*Math.tan(deg*Math.PI/180),d=a+b;
+ $("v1").textContent=mph+" mph";$("v2").textContent=ms+" thousandths of a second";$("v3").textContent=deg.toFixed(2)+" degrees";
+ const k=Math.min(2.6,250/(d+70)),w=40*k,x0=40+35*k-w/2,y0=122,ph=72*k,px=40-1*k,sh=d*k,pw=72*k,pt=y0-pw/2;
+ let g="";for(let i=0;i<22;i++)g+=`<line x1="${i*20}" y1="30" x2="${i*20}" y2="230" stroke="#dfe7e4"/>`;for(let i=0;i<11;i++)g+=`<line x1="0" y1="${30+i*20}" x2="420" y2="${30+i*20}" stroke="#dfe7e4"/>`;
+ const house=(x,c,o)=>`<g opacity="${o}"><rect x="${x}" y="${y0-w*.35}" width="${w}" height="${w*.7}" fill="${c}"/><line x1="${x}" y1="${y0}" x2="${x+w}" y2="${y0}" stroke="#fff" stroke-width="2"/></g>`;
+ $("map").innerHTML=`<rect y="30" width="420" height="200" fill="#eef4f1"/>${g}<path d="M14,15 H100 M92,9 L101,15 L92,21" stroke="#5a6472" stroke-width="2" fill="none"/><text x="110" y="20" font-size="14" fill="#5a6472">direction of flight</text>${house(x0,"#5a6472",1)}<rect x="${px}" y="${pt}" width="${pw}" height="${pw}" fill="none" stroke="#0f6e5c" stroke-width="2.5" stroke-dasharray="6 5"/>${d>.3?house(x0+sh,"#b3261e",.5)+`<rect x="${px+sh}" y="${pt}" width="${pw}" height="${pw}" fill="rgba(179,38,30,.07)" stroke="#b3261e" stroke-width="2.5"/>`:""}`;
+ const o=$("mo");o.className="out "+(d>3?"bad":"ok");o.textContent=d<.3?"The photo lands where it should.":`The photo lands ${d<10?d.toFixed(1):Math.round(d)} feet from where it should. ${!a||!b?"All of that is "+(a?"timing":"tilt")+".":b>a?"Most of that is tilt.":"Most of that is timing."}`}
+["sp","tm","ti"].forEach(i=>$(i).oninput=draw);draw();
+</script>
+<script data-goatcounter="https://eggheadengineer.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+</body>
+</html>

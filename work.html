@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Past work · Egghead Engineer</title>
+<meta name="description" content="Past embedded work from James Watson: a storage board that kept failing SATA testing, aerial mapping firmware, production test software and open-source test tools.">
+<link rel="canonical" href="https://eggheadengineer.com/work.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Past work · Egghead Engineer">
+<meta property="og:description" content="Embedded test infrastructure, safety evidence and edge-AI validation. Part time and remote, from Crofton, MD.">
+<meta property="og:url" content="https://eggheadengineer.com/work.html">
+<meta property="og:image" content="https://eggheadengineer.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--ink:#14181f;--muted:#5a6472;--line:#e3e7ee;--bg:#ffffff;--soft:#f5f7fa;--accent:#0f6e5c;--accent-ink:#ffffff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--accent)}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand img{display:block;width:184px;height:50px}
+nav a{color:var(--muted);text-decoration:none;margin-left:20px;font-size:15px}
+nav a:hover{color:var(--ink)}
+.hero{padding-top:72px;padding-bottom:56px}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.12;letter-spacing:-.02em;margin:0 0 18px;max-width:20ch}
+.hero p.lede{font-size:clamp(18px,2.3vw,21px);color:var(--muted);max-width:60ch;margin:0 0 28px}
+.cta{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:13px 22px;border-radius:10px;text-decoration:none;font-weight:600}
+.cta:hover{filter:brightness(1.08)}
+.cta.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent);margin-left:10px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;color:var(--muted);font-size:15px;padding:0;list-style:none}
+.facts li::before{content:"✓ ";color:var(--accent);font-weight:700}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section h2{font-size:28px;letter-spacing:-.015em;margin:0 0 8px}
+section p.sub{color:var(--muted);margin:0 0 28px;max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:14px;padding:22px;background:#fff}
+.card h3{margin:0 0 8px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:16px}
+.soft{background:var(--soft)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 20px 20px 62px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:20px;top:18px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
+.steps b{display:block;margin-bottom:4px}
+.steps span{color:var(--muted);font-size:16px}
+.tools .card a{font-weight:600;text-decoration:none}
+.tools .card code{font-size:14px;background:var(--soft);padding:2px 6px;border-radius:6px}
+.about p{max-width:70ch;margin:0 0 14px}
+.contact{text-align:left}
+.contact .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px}
+.packs{align-items:stretch}.pack{display:flex;flex-direction:column}.pack.hot{border:2px solid var(--accent)}
+.pack .tag{font-size:13px;font-weight:700;color:var(--accent);margin:0 0 4px}.pack h3{font-size:21px}
+.pack .price{font-size:32px;font-weight:750;color:var(--ink);letter-spacing:-.02em;line-height:1.2}.pack .price span{font-size:15px;font-weight:400;color:var(--muted);letter-spacing:0}
+.pack .who{margin:10px 0 0}.pack ul{margin:16px 0 20px;padding:0;list-style:none;font-size:16px;flex:1}.pack li{padding:6px 0 6px 24px;position:relative}
+.pack li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+.pack .cta{text-align:center}.cta.line{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+form{max-width:680px;display:grid;gap:16px}form .two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+form label{display:grid;gap:6px;font-size:15px;font-weight:600}
+form input,form select,form textarea{font:inherit;font-weight:400;padding:11px 12px;border:1px solid #b9c2cf;border-radius:10px;background:#fff;color:var(--ink);width:100%;min-height:46px}
+form :is(input,select,textarea):focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+form button.cta{border:0;font:inherit;font-weight:600;cursor:pointer;justify-self:start}form button:disabled{opacity:.6}
+.note{margin:0;font-size:14px;color:var(--muted)}.status{margin:0;font-weight:600}.status:empty{display:none}.status.bad{color:#b3261e}.or{margin:32px 0 0;color:var(--muted)}
+.contact .row .cta.ghost{margin-left:0}
+.after{margin:24px 0 0;max-width:70ch}.after.muted{color:var(--muted);font-size:15px;margin-top:12px}
+@media (max-width:560px){nav a:not(.keep){display:none}.cta.ghost{margin:10px 0 0}}
+.card p.see{margin-top:12px;font-size:15px}.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:18px 0}.tags li{font-size:14px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 12px;color:var(--muted)}.fit{border-left:3px solid var(--accent);padding:2px 0 2px 16px;margin-top:20px}.two-up{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}.story .k{font-size:13px;font-weight:700;color:var(--accent);margin:0 0 4px}.story .r{margin-top:12px;color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Egghead Engineer home"><img src="/logo.svg" alt="Egghead Engineer" width="184" height="50"></a>
+    <nav><a href="/#services">Services</a><a href="/#packages">Packages</a><a href="/#how">How it works</a><a href="/work.html">Work</a><a class="keep" href="/#contact">Contact</a></nav>
+  </div>
+</header>
+<main>
+  <div class="wrap hero" style="padding-bottom:40px"><h1>Past work</h1><p class="lede">Problems from my engineering jobs and my own tools: what was wrong, what I did and how it turned out. Company names are left out on purpose.</p></div>
+  <section><div class="wrap"><h2>Take a closer look</h2><p class="sub">Each one has its own page, with something to try or real output to read.</p><div class="grid">
+        <div class="card story" id="storage"><p class="k">Finding the real cause</p><h3><a href="/work/failed-board.html">The board that failed four times</a></h3><p>Four designs of a 6 Gb/s storage board failed SATA testing. See what was going wrong, and try a demo of it.</p><p class="r">The next design passed.</p></div>
+        <div class="card story" id="mapping"><p class="k">Firmware and timing</p><h3><a href="/work/aerial-mapping.html">Mapping the ground from the air</a></h3><p>Every photo needs an exact place and moment. Move the sliders to see what a small timing error does.</p><p class="r">Firmware for a real-time mapping product.</p></div>
+        <div class="card story" id="tools"><p class="k">Test software you can run</p><h3><a href="/work/test-tools.html">Tests that prove it</a></h3><p>Three open-source tools I wrote, with real output you can look at and code you can run.</p><p class="r">Free to use.</p></div>
+      </div></div></section>
+  <section id="tuning" class="soft">
+    <div class="wrap about story">
+      <p class="k">Test software</p><h2>Teaching the test bench to help</h2>
+      <p><b>The problem.</b> A 1,300-watt pulsed amplifier was headed for production. It had five stages, each one affecting the next, and every unit had to be tuned and then proven against a strict specification.</p>
+      <p><b>Why it was hard.</b> Tuning by feel can work for the engineer who designed it. It does not hold up on a production line. The knowledge has to move out of one person's head and into the test station, or every unit depends on who happens to be at the bench that day.</p>
+      <p><b>What I did.</b> I wrote software in C and LabVIEW that measured the shape of each pulse and helped the technician tune all five stages. I also built the production test suite that checked units for compliance, and used Six Sigma methods to set up the process.</p>
+      <p><b>How it turned out.</b> The amplifier went from concept to production with its own test software to tune and check units.</p>
+      <ul class="tags"><li>Production test</li><li>C</li><li>LabVIEW</li><li>Automated compliance checks</li><li>Six Sigma</li></ul>
+      <div class="fit"><p><b>Sound familiar?</b> Your testing lives in one engineer's head, or takes a full day by hand. I build the rig and the software so your team can run it on every build.</p><p><a href="/?topic=A%20bigger%20project#contact">Ask for a fixed price on a test rig →</a></p></div>
+    </div>
+  </section>
+  <section id="deadline">
+    <div class="wrap about story">
+      <p class="k">Extra senior help</p><h2>Custom products on short deadlines</h2>
+      <p><b>The problem.</b> Customers came with an urgent need and often only a rough idea of the answer. Someone had to work out what was possible, turn it into requirements, and get it built on a short schedule.</p>
+      <p><b>Why it was hard.</b> On a short deadline there is no time to build the wrong thing. You have to say early what will not work, settle the requirements quickly, and catch timing problems before the board is ordered.</p>
+      <p><b>What I did.</b> I ran the feasibility studies, wrote requirements with the customer and split up the engineering work to hold the schedule. I designed embedded Linux and FreeRTOS products, power supplies and motor controllers. I simulated board timing up front, wrote Python and Tcl scripts to test the processors, and supervised board fabrication.</p>
+      <p><b>How it turned out.</b> Custom embedded products taken from a customer's question through design, test and fabrication.</p>
+      <ul class="tags"><li>Feasibility studies</li><li>Requirements</li><li>Embedded Linux</li><li>FreeRTOS</li><li>Power and motor control</li><li>Altium</li></ul>
+      <div class="fit"><p><b>Sound familiar?</b> You run an engineering firm, the client is waiting and your team is booked. Hand me a clearly scoped piece.</p><p><a href="/?topic=A%20bigger%20project#contact">Ask for a fixed price →</a></p></div>
+    </div>
+  </section>
+  <section class="contact soft"><div class="wrap"><h2>Got a problem like one of these?</h2><p class="sub">Tell me what's going wrong. The first 20-minute call is free, and if I'm not the right person I'll say so.</p><a class="cta" href="/?topic=Free%2020-minute%20call#contact">Set up a free 20-minute call</a></div></section>
+</main>
+<footer>
+  <div class="wrap">© <span id="y">2027</span> Egghead Engineer · James Watson · Crofton, Maryland · Visits are counted without cookies</div>
+</footer><script data-goatcounter="https://eggheadengineer.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+</body>
+</html>

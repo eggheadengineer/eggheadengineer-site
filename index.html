@@ -16,7 +16,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Egghead Engineer","url":"https://eggheadengineer.com/",
  "description":"Embedded test infrastructure, safety evidence and edge-AI validation, part time and remote.",
- "founder":{"@type":"Person","name":"James Watson","sameAs":["https://www.linkedin.com/in/eggheadengineer","https://github.com/eggheadengineer"]},
+ "founder":{"@type":"Person","name":"James Watson","image":"https://eggheadengineer.com/james-watson.jpg","sameAs":["https://www.linkedin.com/in/eggheadengineer","https://github.com/eggheadengineer"]},
  "email":"james@eggheadengineer.com","telephone":"+1-301-367-4586",
  "address":{"@type":"PostalAddress","addressLocality":"Crofton","addressRegion":"MD","addressCountry":"US"},
  "areaServed":"US"}
@@ -77,6 +77,7 @@ form button.cta{border:0;font:inherit;font-weight:600;cursor:pointer;justify-sel
 .after{margin:24px 0 0;max-width:70ch}.after.muted{color:var(--muted);font-size:15px;margin-top:12px}
 @media (max-width:560px){nav a:not(.keep){display:none}.cta.ghost{margin:10px 0 0}}
 .card p.see{margin-top:12px;font-size:15px}.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:18px 0}.tags li{font-size:14px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 12px;color:var(--muted)}.fit{border-left:3px solid var(--accent);padding:2px 0 2px 16px;margin-top:20px}.two-up{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}.story .k{font-size:13px;font-weight:700;color:var(--accent);margin:0 0 4px}.story .r{margin-top:12px;color:var(--ink);font-weight:600}
+.withme{display:grid;grid-template-columns:280px minmax(0,1fr);gap:40px;align-items:start}.me{display:block;width:100%;height:auto;border-radius:14px}.withme h2{margin-bottom:14px}@media (max-width:720px){.withme{grid-template-columns:1fr;gap:24px}.me{max-width:240px}}
 </style>
 </head>
 <body>
@@ -189,10 +190,17 @@ form button.cta{border:0;font:inherit;font-weight:600;cursor:pointer;justify-sel
   </section>
 
   <section id="about">
-    <div class="wrap about">
-      <h2>About</h2>
-      <p>I've consulted on embedded IoT products, from choosing the processor to a working, tested board. Before that I worked on a high-power transmitter from concept to production at Raytheon, and on early ultra-wideband tracking hardware at a company Zebra Technologies later bought. I've led test teams and managed direct reports.</p>
-      <p>I work evenings and weekends, on my own equipment and my own time, and I keep client work separate from my employer's.</p>
+    <div class="wrap about withme">
+      <img class="me" src="/james-watson.jpg" alt="James Watson" width="720" height="864" loading="lazy">
+      <div>
+        <h2>About James</h2>
+        <p>I started out as a technician, testing and tuning hardware at the bench. That was more than twenty years ago, and it still shapes how I work: measure first, then decide what to change.</p>
+        <p>Since then I've designed circuit boards, written firmware and led the teams that decide whether a product is ready to ship. I've worked for large companies, including Raytheon, Northrop Grumman and Jacobs, and for small ones.</p>
+        <p>I've also consulted for start-ups, taking sensor products from choosing the processor to a working, tested board. I like the problems other people have given up on, and I'll tell you early if I don't think I can help.</p>
+        <p>At home in Crofton, Maryland, I'm usually building something. One of my projects is a car diagnostics reader I made myself.</p>
+        <p>I consult in the evenings and on weekends, on my own equipment and my own time, and I keep client work separate from my employer's.</p>
+        <p><a href="https://www.linkedin.com/in/eggheadengineer">See my full work history on LinkedIn →</a></p>
+      </div>
     </div>
   </section>
 
